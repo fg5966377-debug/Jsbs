@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>User Details</title>
+<style>
+body { font-family: Arial; margin: 30px; }
+.box { border:1px solid #ddd; padding:20px; border-radius:10px; }
+button, a.btn {
+    padding:12px 20px; background:#2ecc71; color:white;
+    border:none; border-radius:8px; font-size:16px; cursor:pointer;
+    text-decoration:none;
+}
+input, textarea { width:100%; padding:8px; margin-top:5px; }
+</style>
+</head>
+
+<body>
+
+<div id="step1" class="box">
+<h2>Step 1: अपनी Details भरें</h2>
+
+<label>पूरा नाम:</label>
+<input id="name" type="text"><br><br>
+
+<label>मोबाइल नंबर:</label>
+<input id="mobile" type="text"><br><br>
+
+<label>Address:</label>
+<textarea id="address"></textarea><br><br>
+
+<button onclick="gotoStep2()">Next ➜</button>
+</div>
+
+<div id="step2" class="box" style="display:none;">
+<h2>Step 2: Payment करें</h2>
+
+<p>कृपया नीचे दिए गए QR या UPI Button से Payment करें।</p>
+
+<img src="YOUR-QR-IMAGE-LINK" width="250"><br><br>
+
+<a class="btn" href="upi://pay?pa=ashishmeena5836@oksbi&pn=Rahul%20Services&cu=INR">
+💰 PAY USING UPI
+</a>
+
+<br><br>
+<button onclick="gotoStep3()">Payment Done ✔</button>
+</div>
+
+<div id="step3" class="box" style="display:none;">
+<h2>Step 3: Screenshot Upload करें</h2>
+
+<p>Payment करने के बाद नीचे फॉर्म भरें:</p>
+
+<a class="btn" href="YOUR-GOOGLE-FORM-LINK">📤 Submit Screenshot</a>
+</div>
+
+<script>
+function gotoStep2() {
+    let n = document.getElementById("name").value.trim();
+    let m = document.getElementById("mobile").value.trim();
+
+    if (n === "" || m === "") {
+        alert("नाम और मोबाइल दोनों जरूरी हैं!");
+        return;
+    }
+
+    document.getElementById("step1").style.display = "none";
+    document.getElementById("step2").style.display = "block";
+}
+
+function gotoStep3() {
+    document.getElementById("step2").style.display = "none";
+    document.getElementById("step3").style.display = "block";
+}
+</script>
+
+</body>
+</html>
